@@ -91,14 +91,20 @@ Edit `arcade.json` so the class arcade shows our game:
 
 **The whole team switches to Godot 4.8 at the same time, at school and at home.** Opening the project in 4.8 upgrades it, and that's one way: after that, nobody opens it in 4.6 again, or work can be lost.
 
-1. **Copy the files from inside the old project folder,** not the folder itself, into the top of this repo, so `project.godot` sits right next to this README. Keep this repo's `.github` folder, `ci` folder and `export_presets.cfg` (if asked, don't replace them).
-2. **Commit first,** so we can go back. Then open the project in Godot 4.8 and say yes when it asks to convert it.
-3. **Switch to the Compatibility renderer** if it isn't already (Project > Project Settings > Rendering > Renderer). Lighting and effects can look different afterward, so check.
-4. **Play every scene.** Check that animations play, TileMaps look right, and the game looks like it did before. If something broke, ask before committing.
-5. **Project > Project Settings > Globals > Autoload:** make sure `BuildStamp` points to `res://ci/build_stamp.tscn`.
-6. **Project > Project Settings > Application > Run:** set the main scene.
-7. Commit, push to `main`, and check the Actions tab. **The move is done when our play link opens the game.**
-8. Add a line at the bottom of this README linking our old repo, so its history isn't lost.
+One teammate does steps 1 to 7. Everyone else waits, then pulls.
+
+1. **Clone this repo.** Don't touch your old repo. It stays as your backup.
+2. **Copy the files from inside your old project folder,** not the folder itself, into the top of this repo. `project.godot` should sit right next to this README.
+   - **Don't copy** these from the old project: `.git`, `.godot`, `.github`, `README.md`, `.gitignore`, `.gitattributes`, `export_presets.cfg`. Keep the ones in this repo.
+   - **Do replace** `project.godot` with your old one.
+3. **Commit,** so we can go back. Don't push yet. Then open the project in Godot 4.8 and say yes when it asks to convert it.
+4. **Fix three settings** in Project > Project Settings:
+   - Rendering > Renderer: **Compatibility**. Lighting and effects can look different afterward.
+   - Globals > Autoload: add `res://ci/build_stamp.tscn` and name it `BuildStamp`.
+   - Application > Run: check that the main scene is your game's first scene.
+5. **Play every scene.** Check that animations play, TileMaps look right, and the game looks like it did before. If something broke, ask before committing.
+6. **Commit and push to `main`.** The move is done when our play link opens the game.
+7. Add a line at the bottom of this README linking our old repo, so its history isn't lost.
 
 ---
 The web build uses our own copy of Endless Access's open-source [godot-export-action](https://github.com/endlessm/godot-export-action) (MIT licensed), in `.github/actions`.
