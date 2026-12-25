@@ -2,9 +2,16 @@
 
 _Change this to your studio and game names. Then change the About box too: on your repo's main page, click the gear next to **About**. Keep the website link that's already there; it's your play link._
 
-**▶ Play our game:** https://balboa-gda.github.io/sy2627-team16/
-**📋 Our board:** https://github.com/orgs/balboa-gda/projects/5
-**🎤 Our presentation deck:** _add the link here in spring_
+- **▶ Play our game:** https://balboa-gda.github.io/sy2627-team16/
+- **📋 Our board:** https://github.com/orgs/balboa-gda/projects/5
+- **🎤 Our presentation deck:** _add the link here in spring_
+
+**See your newest version:**
+
+1. Push to `main`.
+2. Wait for the green check on your commit (about 3 to 5 minutes).
+3. Open the play link in a **private window** (Chrome: Ctrl+Shift+N, or Cmd+Shift+N on a Mac). A normal window can show an old saved copy.
+4. Match the code in the game's bottom-right corner to your newest commit. Same code = newest version.
 
 ## How the play link works
 
@@ -12,8 +19,7 @@ You never export or upload the game yourself. Every time something reaches `main
 
 1. Work in Godot on a branch, and test it in Godot.
 2. When it works, merge it into `main` and push (steps below).
-3. Wait about 3–5 minutes, then refresh the play link.
-4. The small text in the bottom-right corner of the game shows which commit and time you're playing.
+3. Check it online with the 4 steps at the top of this page.
 
 Only `main` gets a play link. Test your branches in Godot.
 
