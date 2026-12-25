@@ -1,4 +1,4 @@
-# STUDIO NAME: GAME TITLE
+# GROW and GROW : Seeds vs Decay
 
 _Change this to your studio and game names. Then change the About box too: on your repo's main page, click the gear next to **About**. Keep the website link that's already there; it's your play link._
 
