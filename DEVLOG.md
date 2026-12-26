@@ -14,8 +14,8 @@ Claude (an AI assistant) coaches Mr. P and helps write this log. Mr. P builds Bo
 Newest first. Each entry: **Did / Next / Stuck on.**
 
 ### 2026-12-26
-- **Did:** Planned Bonita's movement in 5 steps. Finished Step 1: Bonita's scene in shapes, placed in main. Chose to keep Godot's Basic Movement template and rework it. Changed main's root to Node2D, added the street: Bonita falls, lands, walks and jumps. Drafted GREYBOX-START.md for students. Read the whole template line by line, then reworked it: preset B tuning (frenetic), edge walls, own controls (WASD + arrows). Wrote coyote time and jump buffering from scratch: both work. Movement card's Sprint 1 list is done. Set up this dev log and the first AI credit.
-- **Next:** Wrap up the movement card: merge `player-movement` into main (puts it online).
+- **Did:** Planned Bonita's movement in 5 steps. Finished Step 1: Bonita's scene in shapes, placed in main. Chose to keep Godot's Basic Movement template and rework it. Changed main's root to Node2D, added the street: Bonita falls, lands, walks and jumps. Drafted GREYBOX-START.md for students. Read the whole template line by line, then reworked it: preset B tuning (frenetic), edge walls, own controls (WASD + arrows). Wrote coyote time and jump buffering from scratch: both work. Movement card's Sprint 1 list is done. Built a movement gym (5 test pieces) and found the climbing rule: up to 56 px. Set up this dev log and the first AI credit.
+- **Next:** Look at the gym's new labels and ruler, decide about the trap, commit, then merge `player-movement` into main (puts it online).
 - **Stuck on:** Nothing yet.
 
 ---
@@ -241,3 +241,29 @@ All together: *"Remember jump presses for a moment. Keep a grace clock full whil
 - Thought I'd added `-= delta`, but it wasn't saved. The script tab shows `(*)` for unsaved changes.
 - First time building by *changing* working code: swapping `Input.is_action_just_pressed("jump")` for `jump_buffer_timer > 0` on one line made the whole feature work.
 - **Test the edges, not just the middle:** where does it stop working, and is that where it *should* stop?
+
+---
+
+### Step 6: Movement gym (done)
+
+**Why:** testing on one ledge wasn't enough. Each gym piece answers one question, so when something feels wrong, I know which number to tune.
+
+| Piece | Size | Question | Result |
+|---|---|---|---|
+| TallStep | 60 × 56 | Is ~56 px really climbable? | ✅ From a standstill, every time |
+| TooTallWall | 30 × 100 | Does a tall wall block her? | ✅ Held |
+| Step1 → Step2 | 40, then 80 | Does climbing in a row flow? | ✅ Step2 is too tall alone, so you *must* use Step1 |
+| Step2 → LowRoof | same height, 40 px gap | Can she hop across? | ✅ |
+| Under LowRoof | 60 px headroom | Head bonk? | ✅ Bonks and drops |
+
+**Level design rule from Bonita's jump (preset B):** climbable = up to **56 px**. Her true limit is 56–64 (avoid it: it feels unfair). Over 64 = a wall, or a double-jump spot later.
+
+**Recipe for a box sitting on the street:** body at (x, 680 − height), ColorRect (width, height), shape the same size at (width ÷ 2, height ÷ 2).
+
+**What went wrong / what I learned**
+
+- First duplicate (TallStep) kept ShortLedge's position and look, so it sat on top of it. A duplicate needs three changes: *move it* (body position), *size the look* (ColorRect), *size the feel* (Make Unique, then the shape).
+- Typed the body's position into the CollisionShape2D, then overwrote it. Two "positions": the body's is where the piece sits in the world, a child's is measured from the body. Click the parent row to move the piece.
+- A click-by-click table (node / field / value) with "rename first" made the last three pieces go right the first time.
+- **Found a trap (softlock):** once Bonita drops into the space right of Step2, she can't get back. Step2 is 80 px (too tall), and the roof is 80 px up. In the real block, every place she can fall into needs a way out, or Restart has to cover it.
+- Students design objects at any size and fit them in later. So the gym now shows the sizes on screen (Claude added these): each piece is labeled with its height and verdict, plus a **jump ruler** with lines at 64 px (max jump) and 56 px (climbable), and a note marking the trap.
