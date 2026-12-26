@@ -1,0 +1,60 @@
+# Team 16 capstone game (Mr. P's own game)
+
+Mr. P teaches game design and builds this game alongside his students, using the same repo, board and rules they use. Explain things in plain language. The goal is that he understands and can explain every script.
+
+## The game (working title: TBD)
+- 2D side view, pixel art later. Mostly exploring with some easy climbing and jumping, not a precision platformer.
+- The hero is Bonita (working name), a tiny scruffy dog. She roams a few city blocks around a big closed store, picks up food seeds in her fur and plants them.
+- Decay is the one main tension: the color slowly fades out of the whole level. Each garden she plants brings some back. It should feel like a rush, with real risk.
+- **Sprint 1 goal:** a player can plant seeds on one block to push back the decay before time runs out, and wind gets in the way.
+- If this file and Mr. P disagree, Mr. P is right. Offer to update this file.
+
+## Sprint 1: build only this
+One block, in simple labeled shapes.
+
+| In the game | In the greybox |
+|---|---|
+| Bonita | Small brown rectangle that walks, jumps and climbs low things. Movement is forgiving |
+| The block | Gray rectangles: street, steps, walls, a low roof |
+| Food seeds | Small colored circles, one color and label per food: collards, tomatoes, beans. They all work the same way |
+| Seeds in her fur | Colored dots on her body, 3 at most. When she's full, show "Fur's full! Go plant!" |
+| Good dirt | Dark brown rectangles that turn green when planted |
+| Decay | One number from 0 to 100 that rises over time and drops with each garden. A simple bar shows it, and the level gets darker as it rises |
+| Wind | Light blue box that pushes her. It doesn't take her seeds yet |
+| Restart | She goes back to her last living garden. The decay does not rewind, so failing costs time |
+| Story | One line of text opens the game and one line ends it |
+
+Good build order: movement and jump, pick up seeds, plant, decay number and bar, wind, restart, opening and ending lines.
+
+**Not decided yet, so ask Mr. P before building it:** what happens when decay reaches 100. If she restarts at her last garden and decay stays at 100, she loses again right away.
+
+**Don't build yet, even if it sounds easy:** real art and sound, the color-fading shader, garbage and her nose, pigeons, elders, Nancy, wind that takes seeds, a second block. New ideas go on Mr. P's idea list (IDEAS.md), not in the game.
+
+## Class rules
+- Simple shapes only. No real art until Sprint 2.
+- Put a Label with the story name inside each important thing's own scene.
+- Never name the community problem (food deserts) inside the game. The player should feel it.
+- Mr. P builds Bonita's movement and jump by hand. Coach him on those; don't write them unless he asks.
+- Add one line to CREDITS.md for each asset, and for anything AI helped with.
+
+## How to work here
+- Godot 4.8 only, GDScript, Compatibility renderer (this game runs on the web).
+- One small piece at a time: say the plan in a sentence or two, build it, then say how to test it.
+- Keep two files updated as you go, without being asked: DEVLOG.md (a short stand-up log, plus a detailed build log students can learn from) and IDEAS.md (ideas for students' handouts, team repos and boards first, then later game ideas and open questions). Mention each update in one line.
+- Keep parts separate (seed, garden, wind and decay each in their own scene or script), so the game still makes sense if a part never gets built.
+- Put numbers Mr. P will want to tune, like decay speed, wind strength and seed limit, in @export variables.
+- Before editing a scene (.tscn) or project.godot, ask Mr. P to save and close it in Godot, so nobody's changes get overwritten.
+- Keep the project at the top of the repo. Match capital letters exactly in file names.
+- Don't change export_presets.cfg, the .github folder or the ci folder.
+- Code work goes on a small branch named after its card, like player-jump. Ask before committing, merging or pushing. A push to main puts the game online.
+- This repo is public. Don't put anything private in it.
+
+## Check for errors
+Godot is installed as a Flatpak:
+
+```
+flatpak run org.godotengine.Godot --headless --path . --import
+flatpak run org.godotengine.Godot --headless --path . --quit-after 120
+```
+
+Read the output for ERROR or SCRIPT ERROR lines. This doesn't replace playing it: Mr. P presses Play and says how it feels.

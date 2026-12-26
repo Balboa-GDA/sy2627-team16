@@ -1,0 +1,43 @@
+# Ideas List
+
+Ideas that come up while building, saved here so building can keep going. Nothing on this list goes into the game or the class until Mr. P reviews it.
+
+Each idea gets: the date, where it came from, and why it might matter. Newest first in each section.
+
+**This repo is public:** no student names or private class details here.
+
+---
+
+## For students: handouts, team repos, boards
+
+Things learned while building that might change what students are told or given.
+
+- **2026-12-26 · The template repo's main.tscn has a UI root.** *(from Step 2: adding the street)* Every team repo's `main.tscn` starts with a `Control` root (a UI node), a full-screen background and a "coming soon" label. Teams will build their game world under a UI node. It mostly works, but cameras, positions and the Inspector behave differently than in the tutorials, which use a `Node2D` root. **Watch out:** changing the root to `Node2D` by hand makes the full-screen background shrink to nothing (its anchors have no parent size to fill), so it looks deleted. The fix is to set Background's Size to 1280 × 720 and re-place the label by hand. **Possible change:** make the template's root a `Node2D` with a fixed-size background (the better fix, so no team hits this), or add a "Change Main's type to Node2D, then resize Background" step to the first handout. The "coming soon" label could also be framed as the spot for the game's opening story line.
+- **2026-12-26 · Decide a typing rule: maybe just `:=`.** *(from Step 2c: Mr. P hit a Vector2 + float error that only showed up when he pressed Play)* Mr. P is on the fence about requiring types: they catch errors early but mean more typing, and students don't see the trade-off. Middle path: "use `:=` when you make a variable." One extra character, Godot reads the type from the value, and the editor flags mistakes before Play. (Godot's own template already uses it.) Full types (`: float`) stay optional. Separate tip: write `.0` on numbers you'll tune, or Godot makes them whole numbers only. **Possible change:** a one-line rule in the coding handout, introduced right after a student's first "works for me, breaks later" bug.
+- **2026-12-26 · Name nodes, and know that duplicates share shapes.** *(from Step 3b: Mr. P asked whether to rename `CollisionShape2D` / `CollisionShape2D2`)* Rename them to what they are, in PascalCase (`LeftEdge`, `RightEdge`), so errors and teammates make sense. Duplicating a node *shares* its shape resource: resize one platform and the copy changes too. Fix: Inspector → right-click Shape → **Make Unique**. **Possible change:** a handout rule: "No node keeps its default name," plus a "my copy changed too" row in the troubleshooting table.
+- **2026-12-26 · Players walk off the world first.** *(Mr. P walked Bonita off-screen and fell forever, because the street was only as wide as the window)* Fix now: invisible edge walls (one `StaticBody2D`, two tall `CollisionShape2D`s just past each side). They aren't throwaway: every level needs edges, and they slide out when the level grows. Falling back to safety belongs to the Restart card, not movement. **Possible change:** add "block the edges" to GREYBOX-START.md (done in the draft), and a test-checklist item: "Try to leave the level."
+- **2026-12-26 · Teach tuning order for jumps.** *(from Step 2c: Mr. P reset all values because he wasn't sure how to mix them)* Speed, gravity and jump strength aren't independent: gravity + jump decide both height and airtime. Order: pick jump height → pick gravity for snappiness → jump velocity = −√(2 × gravity × height). "Body lengths per second" helps students reason about speed. **Possible change:** a "tuning your jump" half-sheet with this order, the formula and a small table of presets students can try.
+- **2026-12-26 · Teach exports: keep them, and know which value wins.** *(from Step 2b: reading the template)* Mr. P asked whether to remove `@export` once a number is tuned. Answer: keep it (it's the team's control panel, and art changes force retuning). The gotcha: a value changed in the Inspector is saved in the scene and beats the script's number, so a later script edit "does nothing." The circular revert arrow shows an override. **Possible change:** a handout tip: "Tune on the player's own scene, not the copy in main. If a code change does nothing, look for the revert arrow." Optional: show the Remote tab for tuning while the game runs.
+- **2026-12-26 · Write a "Start your greybox" step-by-step guide.** *(Mr. P, after placing the street)* The team README covers the play link, board, code cards and build rules, but not how to start building: making the player scene, fixing main's root, placing a floor with a matching collision shape, pressing Play. Mr. P's own Steps 1–2a in DEVLOG.md are a tested first draft. **Possible change:** a GREYBOX-START.md file in the template repo, linked from the README and from the first assignment's directions.
+- **2026-12-26 · Teach "where's the origin?" before placing anything.** *(from Step 2a: placing the street)* After switching to a `Node2D` root, the background, message, street and Bonita all ended up in the wrong places, all for one reason: in Godot 2D, (0, 0) is the screen's top-left corner, y grows *downward*, and the screen is the purple box from (0, 0) to (1280, 720). Defaults also bite: a new ColorRect is 40 × 40 and white, and a new RectangleShape2D is 20 × 20, so nothing lines up until it's sized. **Possible change:** a one-page "Godot coordinates" handout or slide with a labeled diagram of the screen box, plus a placement checklist: position, size, color, collision shape matches.
+- **2026-12-26 · Decide the rule on Godot's script templates.** *(from Step 2: Mr. P tried the template himself)* Godot's Attach Script dialog offers a "CharacterBody2D: Basic Movement" template that writes a working script: gravity, walking and jumping. It *works*, so it's very tempting, but it uses constants instead of `@export`, the shared project gravity, and the menu controls (`ui_accept`, `ui_left`), and it has no forgiveness (coyote time or jump buffering). **Possible change:** pick one rule for handouts: (a) "Template: Empty" for player scripts, or (b) the template is allowed as a starting point if the team can explain every line, turns the constants into exports, adds its own input actions and credits it in CREDITS.md. Option (b) turns the template into a reading-code lesson.
+- **2026-12-26 · Editor zoom tricks people.** *(from Step 1)* A small object looks huge in its own scene because Godot zooms in to fit it. Students may "fix" sizes that weren't broken. **Possible change:** a handout tip or a slide: "Check sizes in the main scene or by pressing Play."
+- **2026-12-26 · Put the player's origin at the feet.** *(from Step 1)* Placing, respawning and standing on steps all get simpler. **Possible change:** add it to the player-setup handout as a rule of thumb.
+- **2026-12-26 · Teams could keep a dev log too.** *(from setting up DEVLOG.md)* A short stand-up section plus a detailed build log gives teams their stand-up notes and a record for reviews. **Possible change:** add a DEVLOG.md to the team repo template, or a board card for it.
+- **2026-12-26 · Model CREDITS.md rows all semester.** *(from adding the first AI credit)* Real rows that say exactly what AI did ("Claude drafted the entries") teach better than the examples alone. **Possible change:** show this repo's CREDITS.md as a model when introducing the rule.
+
+---
+
+## For the game: later sprints
+
+Not for Sprint 1. Review before planning Sprint 2.
+
+- **2026-12-26 · Double jump.** *(Mr. P, while tuning)* Bonita gets a double jump eventually, to reach higher platforms. If her single jump stays short (~64 px), a double jump reaches ~128 px, so levels can have "needs the double jump" ledges. **Decided 2026-12-26: later, not Sprint 1.**
+- **2026-12-26 · Short acceleration and deceleration.** *(Mr. P, while tuning)* Right now she starts and stops instantly. Eventually: a very short speed-up and skid, since she's a small dog and needs no long runway. Uses `move_toward(..., accel * delta)` with a big accel value.
+- **2026-12-26 · Smaller game resolution for pixel art.** *(from Step 1)* Bonita is about 2% of a 1280 × 720 screen. With pixel art, a small resolution scaled up (like 320 × 180) may read better. Changing this later means re-placing level pieces, so it's worth deciding early in Sprint 2.
+
+---
+
+## Open questions: Mr. P decides
+
+- **What happens when decay reaches 100?** *(from CLAUDE.md)* If Bonita restarts at her last garden and decay stays at 100, she loses again right away. Needs a decision before the restart and decay pieces get built.

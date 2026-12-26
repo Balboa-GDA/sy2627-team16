@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b3uryaoaxu2vl"]
+
+[ext_resource type="Script" uid="uid://b1x6hb77ikoq4" path="res://bonita.gd" id="1_b6idk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0olwb"]
+size = Vector2(24, 16)
+
+[node name="Bonita" type="CharacterBody2D" unique_id=430033333]
+script = ExtResource("1_b6idk")
+speed = 380.0
+jump_velocity = -480.0
+gravity = 1800.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1121062876]
+offset_left = -12.0
+offset_top = -16.0
+offset_right = 12.0
+offset_transform_position = Vector2(24, 16)
+color = Color(0.5058824, 0.34509805, 0.20392157, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=676110379]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_0olwb")
+
+[node name="Label" type="Label" parent="." unique_id=449852217]
+offset_left = -24.0
+offset_top = -42.0
+offset_right = 27.0
+offset_bottom = -19.0
+text = "Bonita"

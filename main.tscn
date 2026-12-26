@@ -1,36 +1,64 @@
 [gd_scene format=3 uid="uid://b3thai6u6rx8o"]
 
-[node name="Main" type="Control" unique_id=1414549574]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[ext_resource type="PackedScene" uid="uid://b3uryaoaxu2vl" path="res://bonita.tscn" id="1_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
+size = Vector2(1280, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(20, 720)
+
+[node name="Main" type="Node2D" unique_id=1332580272]
 
 [node name="Background" type="ColorRect" parent="." unique_id=523356210]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.12, 0.16, 0.27, 1)
 
 [node name="Message" type="Label" parent="." unique_id=2003224221]
-layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -400.0
-offset_top = -60.0
-offset_right = 400.0
-offset_bottom = 60.0
+offset_left = 212.0
+offset_top = 300.0
+offset_right = 1067.0
+offset_bottom = 420.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 40
 text = "Graybox of seed planting game coming soon"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Bonita" parent="." unique_id=430033333 instance=ExtResource("1_ig7tw")]
+position = Vector2(300, 600)
+
+[node name="Street" type="StaticBody2D" parent="." unique_id=1540110428]
+position = Vector2(0, 680)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Street" unique_id=1207202316]
+offset_right = 1280.0
+offset_bottom = 40.0
+color = Color(0.3854925, 0.38549247, 0.38549247, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Street" unique_id=1047970822]
+position = Vector2(640, 20)
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="BlockEdges" type="StaticBody2D" parent="." unique_id=1494538874]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlockEdges" unique_id=1942663270]
+position = Vector2(-10, 360)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="BlockEdges" unique_id=1062886184]
+position = Vector2(1290, 360)
+shape = SubResource("RectangleShape2D_0xm2m")
