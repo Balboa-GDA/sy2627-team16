@@ -14,8 +14,8 @@ Claude (an AI assistant) coaches Mr. P and helps write this log. Mr. P builds Bo
 Newest first. Each entry: **Did / Next / Stuck on.**
 
 ### 2026-12-26
-- **Did:** Planned Bonita's movement in 5 steps. Finished Step 1: Bonita's scene in shapes, placed in main. Chose to keep Godot's Basic Movement template and rework it. Changed main's root to Node2D, added the street: Bonita falls, lands, walks and jumps. Drafted GREYBOX-START.md for students. Read the whole template line by line, then reworked it: preset B tuning (frenetic), edge walls, own controls (WASD + arrows). Wrote coyote time from scratch: it works. Set up this dev log and the first AI credit.
-- **Next:** Clean up old comments in `bonita.gd`, then jump buffering (the second half of Step 5).
+- **Did:** Planned Bonita's movement in 5 steps. Finished Step 1: Bonita's scene in shapes, placed in main. Chose to keep Godot's Basic Movement template and rework it. Changed main's root to Node2D, added the street: Bonita falls, lands, walks and jumps. Drafted GREYBOX-START.md for students. Read the whole template line by line, then reworked it: preset B tuning (frenetic), edge walls, own controls (WASD + arrows). Wrote coyote time and jump buffering from scratch: both work. Movement card's Sprint 1 list is done. Set up this dev log and the first AI credit.
+- **Next:** Wrap up the movement card: merge `player-movement` into main (puts it online).
 - **Stuck on:** Nothing yet.
 
 ---
@@ -31,7 +31,7 @@ Newest first. Each entry: **Did / Next / Stuck on.**
 2. Gravity, so she falls and lands ✅ (from Godot's template, read and reworked)
 3. Walking left and right ✅ (template)
 4. Jumping ✅ (template)
-5. Make it forgiving (coyote time and jump buffering)
+5. Make it forgiving (coyote time and jump buffering) ✅
 
 ---
 
@@ -209,3 +209,35 @@ All together: *"On the floor, fill the grace clock. In the air, let it run down.
 - Wrote `and not is_on_floor()`, which flipped the rule: jumps only in mid-air, never from the ground.
 - Got stuck turning my own English comments (`#is there time left?`, `#timer reset`) into code. The logic was right. Translating one line at a time, with a read-aloud sentence for each, got me unstuck.
 - **Pattern to reuse:** an `@export` for *how long* plus a `var` for *how much is left*: fill it, count it down by `delta`, check `> 0`. Jump buffering is next and uses the same shape.
+
+---
+
+### Step 5b: Jump buffering (done)
+
+**The problem:** the mirror image of coyote time. Pressing jump a split second *before* landing did nothing, because she wasn't on the floor yet. Frenetic players press early all the time.
+
+**The fix:** remember a jump press for 0.1 seconds. If she lands while it's remembered, she jumps.
+
+**The code** (`bonita.gd`, lines 16–18 and 34–44):
+
+| Code | Read it out loud |
+|---|---|
+| `@export var jump_buffer_time = 0.1` | The setting: remember a press for a tenth of a second. |
+| `var jump_buffer_timer = 0.0` | The countdown: how much memory is left. Starts at none. |
+| `jump_buffer_timer -= delta` | Every tick, the memory fades a little. (No `if`: it always fades.) |
+| `if Input.is_action_just_pressed("jump"): jump_buffer_timer = jump_buffer_time` | When jump is pressed, remember it. |
+| `if jump_buffer_timer > 0 and coyote_jump_timer > 0:` | If there's a remembered press, and there's still grace time... |
+| `jump_buffer_timer = 0.0` | ...jump, then forget the press, so one tap is one jump. ("Use it then empty it.") |
+
+All together: *"Remember jump presses for a moment. Keep a grace clock full while on the floor. When there's a remembered press and grace time left, jump, and empty both."*
+
+**How I tested it:** with `jump_buffer_time = 0.5`, pressing jump just before landing bounced her right back up ✅. One tap is one jump ✅. Pressing at the *start* of a jump never re-jumped after landing. That's correct: her jump lasts ~0.53 s, so the press is forgotten before she lands. Pressing near the end did re-jump. At 0.1 I couldn't tell buffered presses from normal ones, and that's the point: early feels the same as on time.
+
+**What went wrong / what I learned**
+
+- Didn't know whether to copy the coyote block or add lines inside its `if`. Test: *does this line only make sense when the `if` is true?* The buffer fills on any press and fades all the time, so it gets its own block. Inside `if is_on_floor()`, mid-air presses would never be remembered.
+- "Model it on line 32" meant nothing to me. "Copy line 32, paste it, change the names" did.
+- Typed just `jump_buffer_timer` with nothing after it: a line needs *what*, *do what*, *with what* (`jump_buffer_timer` `-=` `delta`).
+- Thought I'd added `-= delta`, but it wasn't saved. The script tab shows `(*)` for unsaved changes.
+- First time building by *changing* working code: swapping `Input.is_action_just_pressed("jump")` for `jump_buffer_timer > 0` on one line made the whole feature work.
+- **Test the edges, not just the middle:** where does it stop working, and is that where it *should* stop?

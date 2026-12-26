@@ -131,7 +131,7 @@ Right-click your player's root node → **Attach Script**.
 
 ---
 
-## Step 6b (optional): Make jumping forgiving with coyote time
+## Step 6b (optional): Make jumping forgiving
 
 If players press jump a split second *after* running off a ledge, nothing happens, and it feels unfair. Coyote time gives a short grace period. It's named after the cartoon coyote who hangs in the air before falling.
 
@@ -167,6 +167,37 @@ Then change the jump check:
 **Watch out:**
 - No `$` in front of `coyote_jump_timer`. `$` means a node in the Scene panel; this is just a number in your script.
 - Count down by `delta`, not a number like `5`: `delta` is the seconds since the last tick.
+
+### Add jump buffering too (same pattern, the other side)
+
+Coyote time forgives pressing jump a bit *late*. Jump buffering forgives pressing a bit *early*, just before landing.
+
+```gdscript
+## How long a jump press is remembered before landing, in seconds.
+@export var jump_buffer_time = 0.1   # the setting
+var jump_buffer_timer = 0.0          # the countdown
+```
+
+In `_physics_process`, after the coyote block and before the jump check, in **its own block** (not inside `if is_on_floor()`, because presses in the air must be remembered):
+
+```gdscript
+	jump_buffer_timer -= delta                    # every tick, the memory fades
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_timer = jump_buffer_time      # a press: remember it
+```
+
+Then, in the jump check, swap `Input.is_action_just_pressed("jump")` for the buffer, and empty it when used:
+
+```gdscript
+	if jump_buffer_timer > 0 and coyote_jump_timer > 0:
+		velocity.y = jump_velocity
+		coyote_jump_timer = 0.0
+		jump_buffer_timer = 0.0                   # use it, then empty it: one tap, one jump
+```
+
+**Read it out loud:** *"Remember jump presses for a moment. Keep a grace clock full while on the floor. When there's a remembered press and grace time left, jump, and empty both."*
+
+**Test the edges:** with `jump_buffer_time = 0.5`, press jump just before landing. She should bounce right back up. Pressing at the very start of a jump should *not* re-jump: the press is forgotten before she lands. Then set it back to about `0.1`.
 
 ---
 

@@ -9,4 +9,4 @@ Edit this file right here on github.com: open it, click the pencil, add your lin
 | Example: jump sound | freesound.org/s/12345, by user "boing" (CC0) | None |
 | Example: enemy chase script | Written by Jo | ChatGPT explained why the enemy got stuck on walls |
 | DEVLOG.md (dev log) | Mr. P's build notes | Claude drafted the entries and the "why" explanations from Mr. P's coached build steps; Mr. P adds what went wrong |
-| bonita.gd (Bonita's movement) | Started from Godot's "CharacterBody2D: Basic Movement" script template; Mr. P is reworking it by hand | Claude coaches each step and explains the template line by line; Mr. P makes the changes |
+| bonita.gd (Bonita's movement) | Started from Godot's "CharacterBody2D: Basic Movement" script template, reworked by Mr. P (exports, tuning, controls); coyote time and jump buffering written by Mr. P | Claude explained the template line by line and coached each step with hints; Mr. P typed every change |
