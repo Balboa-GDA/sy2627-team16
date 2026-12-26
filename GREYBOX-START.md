@@ -126,7 +126,47 @@ Right-click your player's root node → **Attach Script**.
 | Player stands on air, or sinks into the floor | Player's ColorRect and CollisionShape2D don't line up |
 | Player walks off the screen and falls forever | No edge walls. See Step 3b |
 | You resized a copy and the original changed too | Duplicated nodes share their shape. Inspector → right-click Shape → Make Unique |
+| Nothing works, even walking | A parse error stops the whole script. Read the red line at the bottom of the script editor |
 | Player doesn't move at all | Script not attached, or the scene wasn't saved after attaching |
+
+---
+
+## Step 6b (optional): Make jumping forgiving with coyote time
+
+If players press jump a split second *after* running off a ledge, nothing happens, and it feels unfair. Coyote time gives a short grace period. It's named after the cartoon coyote who hangs in the air before falling.
+
+Write the plan as comments first, then turn each one into code:
+
+```gdscript
+## How long after leaving a ledge you can still jump, in seconds.
+@export var coyote_time = 0.1      # the setting
+var coyote_jump_timer = 0.0        # the countdown
+```
+
+Inside `_physics_process`, **before** the jump check:
+
+```gdscript
+	if is_on_floor():
+		coyote_jump_timer = coyote_time      # on the floor, fill the clock
+	else:
+		coyote_jump_timer -= delta           # in the air, let it run down
+```
+
+Then change the jump check:
+
+```gdscript
+	if Input.is_action_just_pressed("jump") and coyote_jump_timer > 0:
+		velocity.y = jump_velocity
+		coyote_jump_timer = 0.0              # empty it, so there's no free second jump
+```
+
+**Read it out loud:** *"On the floor, fill the grace clock. In the air, let it run down. When jump is pressed and there's time on the clock, jump, and empty the clock."*
+
+**Test it:** set `coyote_time` to `1.0` so you can feel it, walk off a ledge, wait, and press jump. Then set it back to about `0.1`.
+
+**Watch out:**
+- No `$` in front of `coyote_jump_timer`. `$` means a node in the Scene panel; this is just a number in your script.
+- Count down by `delta`, not a number like `5`: `delta` is the seconds since the last tick.
 
 ---
 

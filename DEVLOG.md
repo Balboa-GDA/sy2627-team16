@@ -14,8 +14,8 @@ Claude (an AI assistant) coaches Mr. P and helps write this log. Mr. P builds Bo
 Newest first. Each entry: **Did / Next / Stuck on.**
 
 ### 2026-12-26
-- **Did:** Planned Bonita's movement in 5 steps. Finished Step 1: Bonita's scene in shapes, placed in main. Chose to keep Godot's Basic Movement template and rework it. Changed main's root to Node2D, added the street: Bonita falls, lands, walks and jumps. Drafted GREYBOX-START.md for students. Read the whole template line by line, then reworked it: preset B tuning (frenetic), edge walls, own controls (WASD + arrows). Set up this dev log and the first AI credit.
-- **Next:** Step 5: make movement forgiving (coyote time, then jump buffering).
+- **Did:** Planned Bonita's movement in 5 steps. Finished Step 1: Bonita's scene in shapes, placed in main. Chose to keep Godot's Basic Movement template and rework it. Changed main's root to Node2D, added the street: Bonita falls, lands, walks and jumps. Drafted GREYBOX-START.md for students. Read the whole template line by line, then reworked it: preset B tuning (frenetic), edge walls, own controls (WASD + arrows). Wrote coyote time from scratch: it works. Set up this dev log and the first AI credit.
+- **Next:** Clean up old comments in `bonita.gd`, then jump buffering (the second half of Step 5).
 - **Stuck on:** Nothing yet.
 
 ---
@@ -176,3 +176,36 @@ Saved in `bonita.tscn`. Speed 150 felt too slow.
 `ui_` actions belong to Godot's menus. With a pause menu later, the same keys would drive both. Godot saves keys as *physical* positions, so WASD keeps its shape on other keyboard layouts.
 
 **Result:** the template is fully reworked. Every line read and explained, her own numbers, her own controls. Steps 2–4 are done.
+
+---
+
+### Step 5a: Coyote time (done)
+
+**The problem:** Bonita could only jump while touching the floor, so pressing jump a split second after running off a ledge did nothing. In a frenetic game, that feels unfair.
+
+**The fix:** a grace period. For 0.1 seconds after leaving the ground, she can still jump.
+
+**The code** (`bonita.gd`, lines 12–15 and 24–32), with each line read out loud:
+
+| Code | Read it out loud |
+|---|---|
+| `@export var coyote_time = 0.1` | The setting: how long the grace lasts, tunable in the Inspector. |
+| `var coyote_jump_timer = 0.0` | The countdown: how much grace is left right now. Starts empty. |
+| `if is_on_floor(): coyote_jump_timer = coyote_time` | On the floor, fill the clock. |
+| `else: coyote_jump_timer -= delta` | In the air, let it run down by the time since the last tick. |
+| `if Input.is_action_just_pressed("jump") and coyote_jump_timer > 0:` | If jump was just pressed, and there's still grace time left... |
+| `velocity.y = jump_velocity` | ...jump... |
+| `coyote_jump_timer = 0.0` | ...and empty the clock, so the leftover grace can't become a second jump. |
+
+All together: *"On the floor, fill the grace clock. In the air, let it run down. When jump is pressed and there's time on the clock, jump, and empty the clock."*
+
+**How I tested it:** added `ShortLedge`, a 40 px step. With `coyote_time = 1.0`: walked off, waited, jumped in mid-air ✅. Pressed jump twice off the ledge: only one jump ✅. Ground jumps unchanged ✅. Back to `0.1`: it just feels fair.
+
+**What went wrong / what I learned**
+
+- Made the ledge by duplicating the street: the copy shared the street's 1280-wide shape, making an invisible wall. Tried resizing the parent body to fix it, but a body has no size (only Scale, which physics doesn't like). Fix: Make Unique, then size the ColorRect *and* the shape.
+- Wrote `$CoyoteTimer = 0.0`. `$` means "find a child node with this name," so it was a parse error that stopped the *whole* script. A number I count down myself is already a timer, so I used the variable's name without `$`.
+- Filled the clock with `0.0` (empty) instead of `coyote_time` (full), and counted down by `5.0` instead of `delta`.
+- Wrote `and not is_on_floor()`, which flipped the rule: jumps only in mid-air, never from the ground.
+- Got stuck turning my own English comments (`#is there time left?`, `#timer reset`) into code. The logic was right. Translating one line at a time, with a read-aloud sentence for each, got me unstuck.
+- **Pattern to reuse:** an `@export` for *how long* plus a `var` for *how much is left*: fill it, count it down by `delta`, check `> 0`. Jump buffering is next and uses the same shape.

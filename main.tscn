@@ -5,6 +5,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
 size = Vector2(1280, 40)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(40, 40)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(20, 720)
 
@@ -52,6 +55,19 @@ color = Color(0.3854925, 0.38549247, 0.38549247, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Street" unique_id=1047970822]
 position = Vector2(640, 20)
 shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="ShortLedge" type="StaticBody2D" parent="." unique_id=617345381]
+position = Vector2(391, 640)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="ShortLedge" unique_id=816874236]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.5019608, 0.38431373, 0.38431373, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShortLedge" unique_id=310893518]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_h2yge")
 
 [node name="BlockEdges" type="StaticBody2D" parent="." unique_id=1494538874]
 

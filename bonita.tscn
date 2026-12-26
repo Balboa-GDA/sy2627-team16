@@ -28,3 +28,5 @@ offset_top = -42.0
 offset_right = 27.0
 offset_bottom = -19.0
 text = "Bonita"
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=1230835147]
