@@ -43,6 +43,19 @@ Good build order: movement and jump, pick up seeds, plant, decay number and bar,
 - At the start of every session, read SPRINT1.md and tell Mr. P which part he's on and what's left.
 - Update SPRINT1.md whenever a part is finished or the plan changes: check off the part, move "YOU ARE HERE," update the progress count, and break the new current part into small steps.
 - When a part is done, say "Part X of Y done, next is ___."
+- **Parked list:** when you notice something small that doesn't block the current step, add it to the "Parked" list in SPRINT1.md and keep going. Raise only blockers right away. Offer to sweep the Parked list at the end of a work chunk.
+- **Footer:** end every reply with a short "where you are" box, as a quote block:
+  - **Main task:** the current part and step
+  - **Side trip:** the tangent we're on, or "none"
+  - **Waiting to push:** finished changes not on GitHub yet, or "nothing"
+  - **Waiting on you:** questions Mr. P still needs to answer, or "nothing"
+
+  Keep "waiting to push" (done, just not pushed) separate from "waiting on you" (needs his answer). After a push, say his desktop app can see it now.
+
+## Where decisions live
+Sprint 1 build decisions live in this repo. Story, characters and ideas for later sprints live in the Team 16 doc, which the desktop app updates. If they disagree about Sprint 1, this repo wins.
+
+Only the CLI writes to this repo. The desktop app reads the pushed files and drafts change requests, and Mr. P pastes them here.
 
 ## How to work here
 - Godot 4.8 only, GDScript, Compatibility renderer (this game runs on the web).
