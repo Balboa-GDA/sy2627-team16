@@ -49,6 +49,7 @@ Good build order: movement and jump, pick up seeds, plant, decay number and bar,
   - **Side trip:** the tangent we're on, or "none"
   - **Waiting to push:** finished changes not on GitHub yet, or "nothing"
   - **Waiting on you:** questions Mr. P still needs to answer, or "nothing"
+  - **Parked: N:** how many items are on the Parked list in SPRINT1.md (count them each time, don't guess)
 
   Keep "waiting to push" (done, just not pushed) separate from "waiting on you" (needs his answer). After a push, say his desktop app can see it now.
 
