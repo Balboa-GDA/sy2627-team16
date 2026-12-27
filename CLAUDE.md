@@ -24,6 +24,8 @@ One block, in simple labeled shapes.
 | Restart | She goes back to her last living garden. The decay does not rewind, so failing costs time |
 | Story | One line of text opens the game and one line ends it |
 
+**How Bonita wins:** Bonita wins when every good dirt spot on the block is planted. Decay stops and drops to 0, the level goes back to full brightness, then the ending line shows.
+
 Good build order: movement and jump, pick up seeds, plant, decay number and bar, wind, restart, opening and ending lines.
 
 **Not decided yet, so ask Mr. P before building it:** what happens when decay reaches 100. If she restarts at her last garden and decay stays at 100, she loses again right away.
@@ -53,6 +55,11 @@ Good build order: movement and jump, pick up seeds, plant, decay number and bar,
 - Don't change export_presets.cfg, the .github folder or the ci folder.
 - Code work goes on a small branch named after its card, like player-jump. Ask before committing, merging or pushing. A push to main puts the game online.
 - This repo is public. Don't put anything private in it.
+
+## Template changes
+- When Mr. P says "template change," add an entry to the "Template changes" section at the top of IDEAS.md: the date, the file, what to change, why, and a status.
+- Status is Maybe, Yes or Sent out. New entries start as Maybe. Only Mr. P changes an entry to Yes.
+- Never edit the template repo (Balboa-GDA/capstone-template) or other teams' repos yourself.
 
 ## Check for errors
 Godot is installed as a Flatpak:

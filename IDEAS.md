@@ -8,11 +8,21 @@ Each idea gets: the date, where it came from, and why it might matter. Newest fi
 
 ---
 
+## Template changes
+
+Changes Mr. P wants in the student team repos. An entry is added when Mr. P says "template change." Each entry gets: the date, the file, what to change, why, and a status.
+
+**Status:** Maybe → Yes → Sent out. New entries start as **Maybe**. Only Mr. P changes one to **Yes**. Claude never edits the template or other teams' repos.
+
+_No entries yet._
+
+---
+
 ## For students: handouts, team repos, boards
 
 Things learned while building that might change what students are told or given.
 
-- **2026-12-26 · Merge each card when it's done, not all of Sprint 1 at once.** *(Mr. P liked one big Sprint 1 branch, but wants students to keep branches small)* Recommendation: merge each card when it's done and tested. Students copy what the teacher's repo shows. Big branches drift and cause merge conflicts beginners can't untangle. One card per merge means one place to look when something breaks. And each merge grows the online game and moves one card to Done on the Class Dashboard. Plan: hold `player-movement` for a live merge demo, then merge every later card as it finishes. **Possible change:** a "small branch loop" card for teams: branch, do one task, commit, push, test, merge.
+- **2026-12-26 · Merge each card when it's done, not all of Sprint 1 at once.** *(Mr. P liked one big Sprint 1 branch, but wants students to keep branches small)* Recommendation: merge each card when it's done and tested. Students copy what the teacher's repo shows. Big branches drift and cause merge conflicts beginners can't untangle. One card per merge means one place to look when something breaks. And each merge grows the online game. (Merging doesn't move a card on the Class Dashboard. Dragging the card to Done does.) Plan: hold `player-movement` for a live merge demo, then merge every later card as it finishes. **Possible change:** a "small branch loop" card for teams: branch, do one task, commit, push, test, merge.
 - **2026-12-26 · Heads-up: template changes don't reach the 16 team repos.** *(checked `Balboa-GDA/capstone-template` read-only, with Mr. P's OK)* All 16 team repos were already made from the template (Dec 25–26). Editing the template only changes repos made *after* that. For this year's teams, any fix (Node2D root, GREYBOX-START.md, gym.tscn) means a handout step, or adding the file to each team repo. Confirmed: the template has no greybox guide, its `main.tscn` has a `Control` root, and its CI checks (`check_project.py`, `check_scripts.py`) don't depend on the root type, so changing it wouldn't break the build.
 - **2026-12-26 · The template repo's main.tscn has a UI root.** *(from Step 2: adding the street)* Every team repo's `main.tscn` starts with a `Control` root (a UI node), a full-screen background and a "coming soon" label. Teams will build their game world under a UI node. It mostly works, but cameras, positions and the Inspector behave differently than in the tutorials, which use a `Node2D` root. **Watch out:** changing the root to `Node2D` by hand makes the full-screen background shrink to nothing (its anchors have no parent size to fill), so it looks deleted. The fix is to set Background's Size to 1280 × 720 and re-place the label by hand. **Possible change:** make the template's root a `Node2D` with a fixed-size background (the better fix, so no team hits this), or add a "Change Main's type to Node2D, then resize Background" step to the first handout. The "coming soon" label could also be framed as the spot for the game's opening story line.
 - **2026-12-26 · Say the action, not "model it on line X."** *(from Step 5b: jump buffer)* Mr. P: "I don't know what any of this means, when you say model it, what does that mean I should do." Hints like "model it on line 30" or "same shape as line 32" hide the concrete action. What worked: *"Copy line 32, paste it, change `coyote_jump_timer` to `jump_buffer_timer`, remove one tab,"* then the result, then the read-aloud line. Also helped: "Does this line only make sense when the `if` is true? If not, it gets its own block." **Possible change:** write handout steps as copy / paste / change-these-words / result, never "model it." Say what tabs mean (one tab = in the function, two = inside the `if`).

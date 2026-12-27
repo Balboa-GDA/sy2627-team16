@@ -21,7 +21,7 @@ Build order comes from CLAUDE.md. Simple labeled shapes only. Each part gets its
     3. Decide the width: one screen (1280 px), or wider with a camera that follows Bonita.
     4. In Godot's FileSystem panel, duplicate `main.tscn` and name the copy `gym.tscn`. Then delete the gym pieces, jump ruler and trap note from `main.tscn`. Keep Bonita, Street and BlockEdges in both.
     5. Build the pieces from the sketch. For each one: rename it, move it, Make Unique, size the shape, size the look, add a label.
-    6. If the block is wider than the screen: add a `Camera2D` to Bonita and move `BlockEdges` to the block's ends.
+    6. If the block is wider than the screen: add a `Camera2D` to Bonita and move `BlockEdges` to the block's ends. Also widen `Street` (its ColorRect *and* its collision shape, then re-center the shape at half the new width) and `Background` to the new width.
     7. Mark future spots with labels only ("good dirt here," "seed here"). The real dirt and seeds come in parts 3 and 4.
     8. Walk the whole block: can you reach everything, and get out of everywhere? Fix any traps.
     9. Commit and push.
@@ -49,7 +49,8 @@ Build order comes from CLAUDE.md. Simple labeled shapes only. Each part gets its
 - [ ] **8. Opening and ending lines**
   - *What it is:* one line of story text opens the game and one line ends it.
   - *Done when:* the game starts with the opening line and shows the ending line when it ends. (The "coming soon" message in `main.tscn` can become the opening line.)
+  - *How Bonita wins:* Bonita wins when every good dirt spot on the block is planted. Decay stops and drops to 0, the level goes back to full brightness, then the ending line shows.
 
 ---
 
-**Not in Sprint 1** (goes on the ideas list, not in the game): real art and sound, the color-fading shader, garbage and her nose, pigeons, elders, Nancy, wind that takes seeds, a second block, double jump.
+**Not in Sprint 1** (goes on the ideas list, not in the game): real art and sound, the color-fading shader, garbage and her nose, pigeons, elders, Nancy, wind that takes seeds, a second block, double jump, real color returning when she wins (Sprint 2).

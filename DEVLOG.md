@@ -15,7 +15,7 @@ Newest first. Each entry: **Did / Next / Stuck on.**
 
 ### 2026-12-26
 - **Did:** Planned Bonita's movement in 5 steps. Finished Step 1: Bonita's scene in shapes, placed in main. Chose to keep Godot's Basic Movement template and rework it. Changed main's root to Node2D, added the street: Bonita falls, lands, walks and jumps. Drafted GREYBOX-START.md for students. Read the whole template line by line, then reworked it: preset B tuning (frenetic), edge walls, own controls (WASD + arrows). Wrote coyote time and jump buffering from scratch: both work. Movement card's Sprint 1 list is done. Built a movement gym (5 test pieces) and found the climbing rule: up to 56 px. Set up this dev log and the first AI credit.
-- **Next:** Labels look fine. Holding the merge: will use it to show teams how to merge, and an early merge would move the card on the Class Dashboard. Decide when to merge.
+- **Next:** Labels look fine. Holding the merge: will use it to show teams how to merge. (Merging doesn't move a card on the Class Dashboard. Dragging the card to Done does.) Decide when to merge.
 - **Stuck on:** Nothing yet.
 
 ---
