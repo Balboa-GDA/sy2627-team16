@@ -4,6 +4,7 @@ _Change this to your studio and game names. Then change the About box too: on yo
 
 - **▶ Play our game:** https://balboa-gda.github.io/sy2627-team16/
 - **📋 Our board:** https://github.com/orgs/balboa-gda/projects/5
+- **🎨 Our mood board and concept art:** https://padlet.com/SFUSD/grow-vs-decay-mood-board-s026sd5oalw70i98sx8j
 - **✅ Sprint 1 checklist:** [SPRINT1.md](SPRINT1.md)
 - **🎤 Our presentation deck:** _add the link here in spring_
 
