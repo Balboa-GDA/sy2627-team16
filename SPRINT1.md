@@ -12,18 +12,18 @@ Build order comes from CLAUDE.md. Simple labeled shapes only. Each part gets its
   - *What it is:* Bonita (a small brown rectangle) walks, jumps and climbs low things, with forgiving controls.
   - *Done when:* she runs, jumps ~64 px, climbs anything up to 56 px, and coyote time plus jump buffering make jumps feel fair. ✅ Done and tested on branch `player-movement`. Merge held for a live demo with students.
 
-- [ ] **2. Lay out the real block** ← **YOU ARE HERE**
+- [ ] **2. Lay out the real level** ← **YOU ARE HERE**
   - *What it is:* a level three screens wide (3840 px) in gray rectangles, sized from Bonita's jump, with a camera that follows her. Middle screen: the big closed store's lot, where most of the game happens (street, steps, walls, a low roof). Left and right screens: about a block each way, with a few open spots where neighbors can stand in Sprint 2. Bonita starts in the middle of the lot.
-  - *Done when:* you can walk and climb the whole block with nowhere to get stuck, and every piece has a label.
+  - *Done when:* you can walk and climb the whole level with nowhere to get stuck, and every piece has a label.
   - **Small steps:**
     1. ✅ Make a branch `block-layout` from `player-movement` (so Bonita comes along).
     2. ✅ In Godot's FileSystem panel, duplicate `main.tscn` and name the copy `gym.tscn`, then move it into the `levels` folder (it lives at `levels/gym.tscn`). Then delete the gym pieces, jump ruler and trap note from `main.tscn`. Keep Bonita, Street and BlockEdges in both.
-    3. Sketch the block on paper: the closed store, steps, walls, low roof, and rough spots for good dirt and seeds. Use the rule: climbable is up to 56 px, walls are over 64 px.
+    3. Sketch the level on paper: the closed store, steps, walls, low roof, and rough spots for good dirt and seeds. Use the rule: climbable is up to 56 px, walls are over 64 px.
     4. ✅ Decide the width: three screens (3840 px) with a camera that follows Bonita. *(Decided 2026-12-27.)* The store's lot runs from x = 1280 to 2560.
     5. Build the pieces from the sketch. For each one: rename it, move it, Make Unique, size the shape, size the look, add a label.
     6. Make room for three screens: add a `Camera2D` as a child of Bonita, and set its Limit Left to 0 and Limit Right to 3840 so it never shows past the ends. Move `BlockEdges`' right wall from x = 1290 to 3850 (the left wall stays at −10). Widen `Street`'s ColorRect to 3840, and its collision shape to 3840 wide, re-centered at x = 1920 (half of 3840). Widen `Background` to 3840. Then move Bonita's start spot in `main.tscn` from (300, 600) to (1920, 600), the middle of the store's lot. Do this after the camera, or she starts off screen.
     7. Mark future spots with labels only ("good dirt here," "seed here"). The real dirt and seeds come in parts 3 and 4.
-    8. Walk the whole block: can you reach everything, and get out of everywhere? Fix any traps.
+    8. Walk the whole level: can you reach everything, and get out of everywhere? Fix any traps.
     9. Commit and push.
 
 - [ ] **3. Pick up seeds**
@@ -49,7 +49,7 @@ Build order comes from CLAUDE.md. Simple labeled shapes only. Each part gets its
 - [ ] **8. Opening and ending lines**
   - *What it is:* one line of story text opens the game and one line ends it.
   - *Done when:* the game starts with the opening line and shows the ending line when it ends. (The "coming soon" message in `main.tscn` can become the opening line.)
-  - *How Bonita wins:* Bonita wins when every good dirt spot on the block is planted. Decay stops and drops to 0, the level goes back to full brightness, then the ending line shows.
+  - *How Bonita wins:* Bonita wins when every good dirt spot in the level is planted. Decay stops and drops to 0, the level goes back to full brightness, then the ending line shows.
 
 ---
 

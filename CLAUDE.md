@@ -6,7 +6,7 @@ Mr. P teaches game design and builds this game alongside his students, using the
 - 2D side view, pixel art later. Mostly exploring with some easy climbing and jumping, not a precision platformer.
 - The hero is Bonita (working name), a tiny scruffy dog. She roams a few city blocks around a big closed store, picks up food seeds in her fur and plants them.
 - Decay is the one main tension: the color slowly fades out of the whole level. Each garden she plants brings some back. It should feel like a rush, with real risk.
-- **Sprint 1 goal:** a player can plant seeds on one block to push back the decay before time runs out, and wind gets in the way.
+- **Sprint 1 goal:** a player can plant seeds across a three-screen level to push back the decay before time runs out, and wind gets in the way.
 - If this file and Mr. P disagree, Mr. P is right. Offer to update this file.
 
 ## Sprint 1: build only this
@@ -15,7 +15,7 @@ One level, three screens wide (3840 px), in simple labeled shapes. A camera foll
 | In the game | In the greybox |
 |---|---|
 | Bonita | Small brown rectangle that walks, jumps and climbs low things. Movement is forgiving |
-| The block | Gray rectangles: street, steps, walls, a low roof. Middle screen: the closed store's lot, where most of the game happens. Left and right screens: about a block each way, with a few open spots where neighbors can stand in Sprint 2. Bonita starts in the middle of the lot |
+| The level | Gray rectangles: street, steps, walls, a low roof. Middle screen: the closed store's lot, where most of the game happens. Left and right screens: about a block each way, with a few open spots where neighbors can stand in Sprint 2. Bonita starts in the middle of the lot |
 | Food seeds | Small colored circles, one color and label per food: collards, tomatoes, beans. They all work the same way |
 | Seeds in her fur | Colored dots on her body, 3 at most. When she's full, show "Fur's full! Go plant!" |
 | Good dirt | Dark brown rectangles that turn green when planted |
@@ -24,7 +24,7 @@ One level, three screens wide (3840 px), in simple labeled shapes. A camera foll
 | Restart | She goes back to her last living garden. The decay does not rewind, so failing costs time |
 | Story | One line of text opens the game and one line ends it |
 
-**How Bonita wins:** Bonita wins when every good dirt spot on the block is planted. Decay stops and drops to 0, the level goes back to full brightness, then the ending line shows.
+**How Bonita wins:** Bonita wins when every good dirt spot in the level is planted. Decay stops and drops to 0, the level goes back to full brightness, then the ending line shows.
 
 Good build order: movement and jump, pick up seeds, plant, decay number and bar, wind, restart, opening and ending lines.
 
