@@ -28,7 +28,7 @@ One block, in simple labeled shapes.
 
 Good build order: movement and jump, pick up seeds, plant, decay number and bar, wind, restart, opening and ending lines.
 
-**Not decided yet, so ask Mr. P before building it:** what happens when decay reaches 100. If she restarts at her last garden and decay stays at 100, she loses again right away.
+**When decay reaches 100 (decided 2026-12-26):** Decay at 100 is total decay: the game stops and a simple game-over screen shows a message and a Restart button. The button starts the whole game over from the beginning, with decay back at 0 (not back to her last garden, which would lose again right away). What game over really looks like, and what happens next, gets decided in a later sprint. Going back to her last garden only happens before decay reaches 100.
 
 **Don't build yet, even if it sounds easy:** real art and sound, the color-fading shader, garbage and her nose, pigeons, elders, Nancy, wind that takes seeds, a second block. New ideas go on Mr. P's idea list (IDEAS.md), not in the game.
 

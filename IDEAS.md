@@ -56,6 +56,7 @@ Not for Sprint 1. Review before planning Sprint 2.
 - **2026-12-26 · Short acceleration and deceleration.** *(Mr. P, while tuning)* Right now she starts and stops instantly. Eventually: a very short speed-up and skid, since she's a small dog and needs no long runway. Uses `move_toward(..., accel * delta)` with a big accel value.
 - **2026-12-26 · Smaller game resolution for pixel art.** *(from Step 1)* Bonita is about 2% of a 1280 × 720 screen. With pixel art, a small resolution scaled up (like 320 × 180) may read better. Changing this later means re-placing level pieces, so it's worth deciding early in Sprint 2.
 
+- **2026-12-26 · What game over really looks like.** *(from deciding decay at 100)* Sprint 1 shows a simple game-over message with a Restart button that starts the whole game over. Later: what it looks and feels like, and what happens next (try again from the start? from a garden? a story beat?).
 - **2026-12-26 · One-way platforms.** *(from the movement gym: Bonita can't get onto LowRoof from underneath)* Solid roofs force the player around (via the stairs), which is good level design. Some pieces (awnings, fire escapes) could let her jump up through from below: one checkbox, **One Way Collision**, on the CollisionShape2D. A level design choice for when the real block gets built.
 - **2026-12-26 · A jump ruler that redraws itself.** *(from the labels + ruler idea)* A small `@tool` script that reads Bonita's `jump_velocity` and `gravity` and draws the max-jump and climbable lines, so retuning never leaves the ruler stale. Later: the hand-placed ruler is fine for Sprint 1.
 - **2026-12-26 · A reusable Platform scene.** *(from building the movement gym: five duplicates, each needing Make Unique)* One `platform.tscn` with an `@export var size` that sets both the ColorRect and the collision shape (using `@tool` so it updates in the editor). No more shared-shape mistakes, and level building gets faster. More advanced: best when the real block gets built.
@@ -64,4 +65,4 @@ Not for Sprint 1. Review before planning Sprint 2.
 
 ## Open questions: Mr. P decides
 
-- **What happens when decay reaches 100?** *(from CLAUDE.md)* If Bonita restarts at her last garden and decay stays at 100, she loses again right away. Needs a decision before the restart and decay pieces get built.
+- ~~What happens when decay reaches 100?~~ **Decided 2026-12-26:** Decay at 100 is total decay: the game stops and a simple game-over screen shows a message and a Restart button. The button starts the whole game over from the beginning, with decay back at 0 (not back to her last garden, which would lose again right away). What game over really looks like, and what happens next, gets decided in a later sprint.

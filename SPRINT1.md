@@ -36,7 +36,7 @@ Build order comes from CLAUDE.md. Simple labeled shapes only. Each part gets its
 
 - [ ] **5. Decay number and bar**
   - *What it is:* one number from 0 to 100 that rises over time and drops with each garden, shown as a simple bar; the level gets darker as it rises.
-  - *Done when:* the bar fills on its own, planting pushes it back down, and the screen visibly darkens as decay rises. ⚠️ Ask Mr. P first: what happens when decay reaches 100?
+  - *Done when:* the bar fills on its own, planting pushes it back down, and the screen visibly darkens as decay rises. At 100: Decay at 100 is total decay: the game stops and a simple game-over screen shows a message and a Restart button. The button starts the whole game over from the beginning, with decay back at 0 (not back to her last garden, which would lose again right away). What game over really looks like, and what happens next, gets decided in a later sprint.
 
 - [ ] **6. Wind**
   - *What it is:* a light blue box that pushes Bonita. It doesn't take her seeds yet.
@@ -44,7 +44,7 @@ Build order comes from CLAUDE.md. Simple labeled shapes only. Each part gets its
 
 - [ ] **7. Restart**
   - *What it is:* when she fails, she goes back to her last living garden; the decay doesn't rewind, so failing costs time.
-  - *Done when:* failing puts her at her last garden with decay unchanged. ⚠️ Needs the decay-at-100 decision from part 5.
+  - *Done when:* failing puts her at her last garden with decay unchanged. Going back to her last garden only happens before decay reaches 100. At 100 it's game over, and that screen's Restart button starts the whole game over (see part 5).
 
 - [ ] **8. Opening and ending lines**
   - *What it is:* one line of story text opens the game and one line ends it.
