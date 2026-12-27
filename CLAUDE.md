@@ -10,12 +10,12 @@ Mr. P teaches game design and builds this game alongside his students, using the
 - If this file and Mr. P disagree, Mr. P is right. Offer to update this file.
 
 ## Sprint 1: build only this
-One block, in simple labeled shapes.
+One level, three screens wide (3840 px), in simple labeled shapes. A camera follows Bonita.
 
 | In the game | In the greybox |
 |---|---|
 | Bonita | Small brown rectangle that walks, jumps and climbs low things. Movement is forgiving |
-| The block | Gray rectangles: street, steps, walls, a low roof |
+| The block | Gray rectangles: street, steps, walls, a low roof. Middle screen: the closed store's lot, where most of the game happens. Left and right screens: about a block each way, with a few open spots where neighbors can stand in Sprint 2. Bonita starts in the middle of the lot |
 | Food seeds | Small colored circles, one color and label per food: collards, tomatoes, beans. They all work the same way |
 | Seeds in her fur | Colored dots on her body, 3 at most. When she's full, show "Fur's full! Go plant!" |
 | Good dirt | Dark brown rectangles that turn green when planted |
@@ -30,7 +30,7 @@ Good build order: movement and jump, pick up seeds, plant, decay number and bar,
 
 **When decay reaches 100 (decided 2026-12-26):** Decay at 100 is total decay: the game stops and a simple game-over screen shows a message and a Restart button. The button starts the whole game over from the very beginning: decay back at 0, every saved spawn point (like her last garden) cleared, and Bonita at the start (not back at her last garden, which would lose again right away). What game over really looks like, and what happens next, gets decided in a later sprint. Going back to her last garden only happens before decay reaches 100.
 
-**Don't build yet, even if it sounds easy:** real art and sound, the color-fading shader, garbage and her nose, pigeons, elders, Nancy, wind that takes seeds, a second block. New ideas go on Mr. P's idea list (IDEAS.md), not in the game.
+**Don't build yet, even if it sounds easy:** real art and sound, the color-fading shader, garbage and her nose, pigeons, elders, Nancy, wind that takes seeds, more blocks or screens past the three. The three screens are the prototype, not a second level. New ideas go on Mr. P's idea list (IDEAS.md), not in the game.
 
 ## Class rules
 - Simple shapes only. No real art until Sprint 2.

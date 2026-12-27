@@ -60,6 +60,8 @@ Not for Sprint 1. Review before planning Sprint 2.
 - **2026-12-26 · One-way platforms.** *(from the movement gym: Bonita can't get onto LowRoof from underneath)* Solid roofs force the player around (via the stairs), which is good level design. Some pieces (awnings, fire escapes) could let her jump up through from below: one checkbox, **One Way Collision**, on the CollisionShape2D. A level design choice for when the real block gets built.
 - **2026-12-26 · A jump ruler that redraws itself.** *(from the labels + ruler idea)* A small `@tool` script that reads Bonita's `jump_velocity` and `gravity` and draws the max-jump and climbable lines, so retuning never leaves the ruler stale. Later: the hand-placed ruler is fine for Sprint 1.
 - **2026-12-26 · A reusable Platform scene.** *(from building the movement gym: five duplicates, each needing Make Unique)* One `platform.tscn` with an `@export var size` that sets both the ColorRect and the collision shape (using `@tool` so it updates in the editor). No more shared-shape mistakes, and level building gets faster. More advanced: best when the real block gets built.
+- **2026-12-27 · Neighbors who talk.** *(Mr. P, while deciding the level width)* An unfriendly neighbor says "qué fea" every time Bonita meets them. At the end, Nancy says "qué bonita." The open spots on the left and right screens are where neighbors can stand. Sprint 2 or later.
+- **2026-12-27 · Decay you can see on the buildings.** *(Mr. P)* Sprint 2: mold, cracks and dying plants on the buildings, getting thicker closer to the store's lot. In Sprint 1, darkening is the only sign of decay.
 
 ---
 
