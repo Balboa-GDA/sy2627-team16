@@ -17,9 +17,9 @@ Build order comes from CLAUDE.md. Simple labeled shapes only. Each part gets its
   - *Done when:* you can walk and climb the whole block with nowhere to get stuck, and every piece has a label.
   - **Small steps:**
     1. Make a branch `block-layout` from `player-movement` (so Bonita comes along).
-    2. Sketch the block on paper: the closed store, steps, walls, low roof, and rough spots for good dirt and seeds. Use the rule: climbable is up to 56 px, walls are over 64 px.
-    3. Decide the width: one screen (1280 px), or wider with a camera that follows Bonita.
-    4. In Godot's FileSystem panel, duplicate `main.tscn` and name the copy `gym.tscn`. Then delete the gym pieces, jump ruler and trap note from `main.tscn`. Keep Bonita, Street and BlockEdges in both.
+    2. In Godot's FileSystem panel, duplicate `main.tscn` and name the copy `gym.tscn`. Then delete the gym pieces, jump ruler and trap note from `main.tscn`. Keep Bonita, Street and BlockEdges in both.
+    3. Sketch the block on paper: the closed store, steps, walls, low roof, and rough spots for good dirt and seeds. Use the rule: climbable is up to 56 px, walls are over 64 px.
+    4. Decide the width: one screen (1280 px), or wider with a camera that follows Bonita.
     5. Build the pieces from the sketch. For each one: rename it, move it, Make Unique, size the shape, size the look, add a label.
     6. If the block is wider than the screen: add a `Camera2D` to Bonita and move `BlockEdges` to the block's ends. Also widen `Street` (its ColorRect *and* its collision shape, then re-center the shape at half the new width) and `Background` to the new width.
     7. Mark future spots with labels only ("good dirt here," "seed here"). The real dirt and seeds come in parts 3 and 4.
