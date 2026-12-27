@@ -1,0 +1,55 @@
+# Sprint 1 Greybox Checklist
+
+**Sprint 1 goal:** a player can plant seeds on one block to push back the decay before time runs out, and wind gets in the way.
+
+Build order comes from CLAUDE.md. Simple labeled shapes only. Each part gets its own scene or script, so the game still makes sense if a part never gets built.
+
+**Progress: 1 of 8 parts done.**
+
+---
+
+- [x] **1. Movement and jump**
+  - *What it is:* Bonita (a small brown rectangle) walks, jumps and climbs low things, with forgiving controls.
+  - *Done when:* she runs, jumps ~64 px, climbs anything up to 56 px, and coyote time plus jump buffering make jumps feel fair. ✅ Done and tested on branch `player-movement`. Merge held for a live demo with students.
+
+- [ ] **2. Lay out the real block** ← **YOU ARE HERE**
+  - *What it is:* one city block in gray rectangles (street, steps, walls, a low roof, the big closed store), sized from Bonita's jump.
+  - *Done when:* you can walk and climb the whole block with nowhere to get stuck, and every piece has a label.
+  - **Small steps:**
+    1. Make a branch `block-layout` from `player-movement` (so Bonita comes along).
+    2. Sketch the block on paper: the closed store, steps, walls, low roof, and rough spots for good dirt and seeds. Use the rule: climbable is up to 56 px, walls are over 64 px.
+    3. Decide the width: one screen (1280 px), or wider with a camera that follows Bonita.
+    4. In Godot's FileSystem panel, duplicate `main.tscn` and name the copy `gym.tscn`. Then delete the gym pieces, jump ruler and trap note from `main.tscn`. Keep Bonita, Street and BlockEdges in both.
+    5. Build the pieces from the sketch. For each one: rename it, move it, Make Unique, size the shape, size the look, add a label.
+    6. If the block is wider than the screen: add a `Camera2D` to Bonita and move `BlockEdges` to the block's ends.
+    7. Mark future spots with labels only ("good dirt here," "seed here"). The real dirt and seeds come in parts 3 and 4.
+    8. Walk the whole block: can you reach everything, and get out of everywhere? Fix any traps.
+    9. Commit and push.
+
+- [ ] **3. Pick up seeds**
+  - *What it is:* small colored circles with labels (collards, tomatoes, beans) that stick in Bonita's fur as colored dots, 3 at most.
+  - *Done when:* touching a seed adds a dot on her body; with 3 dots she can't take more and "Fur's full! Go plant!" shows.
+
+- [ ] **4. Plant**
+  - *What it is:* good dirt (dark brown rectangles) where Bonita drops a seed to start a garden.
+  - *Done when:* at good dirt she can plant one seed from her fur, the dirt turns green, and one dot leaves her fur.
+
+- [ ] **5. Decay number and bar**
+  - *What it is:* one number from 0 to 100 that rises over time and drops with each garden, shown as a simple bar; the level gets darker as it rises.
+  - *Done when:* the bar fills on its own, planting pushes it back down, and the screen visibly darkens as decay rises. ⚠️ Ask Mr. P first: what happens when decay reaches 100?
+
+- [ ] **6. Wind**
+  - *What it is:* a light blue box that pushes Bonita. It doesn't take her seeds yet.
+  - *Done when:* walking into the wind box pushes her sideways hard enough to matter, and its strength is tunable in the Inspector.
+
+- [ ] **7. Restart**
+  - *What it is:* when she fails, she goes back to her last living garden; the decay doesn't rewind, so failing costs time.
+  - *Done when:* failing puts her at her last garden with decay unchanged. ⚠️ Needs the decay-at-100 decision from part 5.
+
+- [ ] **8. Opening and ending lines**
+  - *What it is:* one line of story text opens the game and one line ends it.
+  - *Done when:* the game starts with the opening line and shows the ending line when it ends. (The "coming soon" message in `main.tscn` can become the opening line.)
+
+---
+
+**Not in Sprint 1** (goes on the ideas list, not in the game): real art and sound, the color-fading shader, garbage and her nose, pigeons, elders, Nancy, wind that takes seeds, a second block, double jump.

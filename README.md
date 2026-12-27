@@ -4,6 +4,7 @@ _Change this to your studio and game names. Then change the About box too: on yo
 
 - **▶ Play our game:** https://balboa-gda.github.io/sy2627-team16/
 - **📋 Our board:** https://github.com/orgs/balboa-gda/projects/5
+- **✅ Sprint 1 checklist:** [SPRINT1.md](SPRINT1.md)
 - **🎤 Our presentation deck:** _add the link here in spring_
 
 **See your newest version:**

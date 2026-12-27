@@ -37,6 +37,11 @@ Good build order: movement and jump, pick up seeds, plant, decay number and bar,
 - Mr. P builds Bonita's movement and jump by hand. Coach him on those; don't write them unless he asks.
 - Add one line to CREDITS.md for each asset, and for anything AI helped with.
 
+## Sprint progress (SPRINT1.md)
+- At the start of every session, read SPRINT1.md and tell Mr. P which part he's on and what's left.
+- Update SPRINT1.md whenever a part is finished or the plan changes: check off the part, move "YOU ARE HERE," update the progress count, and break the new current part into small steps.
+- When a part is done, say "Part X of Y done, next is ___."
+
 ## How to work here
 - Godot 4.8 only, GDScript, Compatibility renderer (this game runs on the web).
 - One small piece at a time: say the plan in a sentence or two, build it, then say how to test it.
