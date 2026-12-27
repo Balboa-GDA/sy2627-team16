@@ -1,6 +1,6 @@
 # Sprint 1 Greybox Checklist
 
-**Sprint 1 goal:** a player can plant seeds on one block to push back the decay before time runs out, and wind gets in the way.
+**Sprint 1 goal:** a player can plant seeds across a three-screen level to push back the decay before time runs out, and wind gets in the way.
 
 Build order comes from CLAUDE.md. Simple labeled shapes only. Each part gets its own scene or script, so the game still makes sense if a part never gets built.
 
@@ -53,4 +53,4 @@ Build order comes from CLAUDE.md. Simple labeled shapes only. Each part gets its
 
 ---
 
-**Not in Sprint 1** (goes on the ideas list, not in the game): real art and sound, the color-fading shader, garbage and her nose, pigeons, elders, Nancy, wind that takes seeds, a second block, double jump, real color returning when she wins (Sprint 2).
+**Not in Sprint 1** (goes on the ideas list, not in the game): real art and sound, the color-fading shader, garbage and her nose, pigeons, elders, Nancy, wind that takes seeds, more blocks or screens past the three, double jump, real color returning when she wins (Sprint 2).
