@@ -65,4 +65,4 @@ Not for Sprint 1. Review before planning Sprint 2.
 
 ## Open questions: Mr. P decides
 
-- ~~What happens when decay reaches 100?~~ **Decided 2026-12-26:** Decay at 100 is total decay: the game stops and a simple game-over screen shows a message and a Restart button. The button starts the whole game over from the beginning, with decay back at 0 (not back to her last garden, which would lose again right away). What game over really looks like, and what happens next, gets decided in a later sprint.
+- ~~What happens when decay reaches 100?~~ **Decided 2026-12-26:** Decay at 100 is total decay: the game stops and a simple game-over screen shows a message and a Restart button. The button starts the whole game over from the very beginning: decay back at 0, every saved spawn point (like her last garden) cleared, and Bonita at the start (not back at her last garden, which would lose again right away). What game over really looks like, and what happens next, gets decided in a later sprint.
