@@ -1,0 +1,257 @@
+[gd_scene format=3 uid="uid://00r2f68whhn6"]
+
+[ext_resource type="PackedScene" uid="uid://b3uryaoaxu2vl" path="res://bonita/bonita.tscn" id="1_4lhdk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7tw"]
+size = Vector2(1280, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b6idk"]
+size = Vector2(60, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(30, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_272bh"]
+size = Vector2(160, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(60, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(60, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(20, 720)
+
+[node name="Gym" type="Node2D" unique_id=1332580272]
+
+[node name="Background" type="ColorRect" parent="." unique_id=523356210]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.16, 0.27, 1)
+
+[node name="Message" type="Label" parent="." unique_id=2003224221]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 212.0
+offset_top = 300.0
+offset_right = 1067.0
+offset_bottom = 420.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Graybox of seed planting game coming soon"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bonita" parent="." unique_id=430033333 instance=ExtResource("1_4lhdk")]
+position = Vector2(300, 600)
+
+[node name="Street" type="StaticBody2D" parent="." unique_id=1540110428]
+position = Vector2(0, 680)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Street" unique_id=1207202316]
+offset_right = 1280.0
+offset_bottom = 40.0
+color = Color(0.3854925, 0.38549247, 0.38549247, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Street" unique_id=1047970822]
+position = Vector2(640, 20)
+shape = SubResource("RectangleShape2D_ig7tw")
+
+[node name="Label" type="Label" parent="Street" unique_id=1308477492]
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 120.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 12
+text = "Street"
+
+[node name="ShortLedge" type="StaticBody2D" parent="." unique_id=617345381]
+position = Vector2(391, 640)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="ShortLedge" unique_id=816874236]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.5019608, 0.38431373, 0.38431373, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShortLedge" unique_id=310893518]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="Label" type="Label" parent="ShortLedge" unique_id=884140548]
+offset_left = -20.0
+offset_top = -34.0
+offset_right = 110.0
+theme_override_font_sizes/font_size = 12
+text = "ShortLedge
+40 px · easy climb"
+
+[node name="TallStep" type="StaticBody2D" parent="." unique_id=1134666816]
+position = Vector2(520, 624)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="TallStep" unique_id=473472791]
+offset_right = 60.0
+offset_bottom = 56.0
+color = Color(0.6409676, 0.28726438, 0.35141692, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TallStep" unique_id=1765173036]
+position = Vector2(30, 28)
+shape = SubResource("RectangleShape2D_b6idk")
+
+[node name="Label" type="Label" parent="TallStep" unique_id=393054671]
+offset_left = -20.0
+offset_top = -34.0
+offset_right = 140.0
+theme_override_font_sizes/font_size = 12
+text = "TallStep
+56 px · climbable (just)"
+
+[node name="TooTallWall" type="StaticBody2D" parent="." unique_id=1587808249]
+position = Vector2(700, 580)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="TooTallWall" unique_id=809300509]
+offset_right = 30.0
+offset_bottom = 100.0
+color = Color(0.6409676, 0.28726438, 0.35141692, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TooTallWall" unique_id=181585713]
+position = Vector2(15, 50)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Label" type="Label" parent="TooTallWall" unique_id=705866250]
+offset_left = -40.0
+offset_top = -34.0
+offset_right = 110.0
+theme_override_font_sizes/font_size = 12
+text = "TooTallWall
+100 px · blocks her"
+
+[node name="LowRoof" type="StaticBody2D" parent="." unique_id=1799858036]
+position = Vector2(1010, 600)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="LowRoof" unique_id=1941119568]
+offset_right = 160.0
+offset_bottom = 20.0
+color = Color(0.6409676, 0.28726438, 0.35141692, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowRoof" unique_id=770109260]
+position = Vector2(80, 10)
+shape = SubResource("RectangleShape2D_272bh")
+
+[node name="Label" type="Label" parent="LowRoof" unique_id=449485912]
+offset_left = 30.0
+offset_top = -34.0
+offset_right = 170.0
+theme_override_font_sizes/font_size = 12
+text = "LowRoof · 60 px up
+bonk from below"
+
+[node name="Step1" type="StaticBody2D" parent="." unique_id=748382628]
+position = Vector2(850, 640)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Step1" unique_id=1839497269]
+offset_right = 60.0
+offset_bottom = 40.0
+color = Color(0.6409676, 0.28726438, 0.35141692, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step1" unique_id=231409378]
+position = Vector2(30, 20)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="Label" type="Label" parent="Step1" unique_id=1327918081]
+offset_top = -34.0
+offset_right = 60.0
+theme_override_font_sizes/font_size = 12
+text = "Step1
+40 px"
+
+[node name="Step2" type="StaticBody2D" parent="." unique_id=68745362]
+position = Vector2(910, 600)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Step2" unique_id=679242221]
+offset_right = 60.0
+offset_bottom = 80.0
+color = Color(0.6409676, 0.28726438, 0.35141692, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Step2" unique_id=1427065581]
+position = Vector2(30, 40)
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="Label" type="Label" parent="Step2" unique_id=734072520]
+offset_left = -10.0
+offset_top = -34.0
+offset_right = 120.0
+theme_override_font_sizes/font_size = 12
+text = "Step2
+80 px · needs Step1"
+
+[node name="BlockEdges" type="StaticBody2D" parent="." unique_id=1494538874]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlockEdges" unique_id=1942663270]
+position = Vector2(-10, 360)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="BlockEdges" unique_id=1062886184]
+position = Vector2(1290, 360)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="TrapNote" type="Node2D" parent="." unique_id=1947799053]
+position = Vector2(975, 644)
+
+[node name="Label" type="Label" parent="TrapNote" unique_id=777529915]
+offset_right = 300.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(1, 0.55, 0.45, 1)
+theme_override_font_sizes/font_size = 12
+text = "TRAP: Step2 is 80 px. No way back up!"
+
+[node name="JumpRuler" type="Node2D" parent="." unique_id=407794462]
+
+[node name="MaxJumpLine" type="ColorRect" parent="JumpRuler" unique_id=804576493]
+offset_top = 616.0
+offset_right = 1280.0
+offset_bottom = 617.0
+color = Color(1, 0.85, 0.3, 0.6)
+
+[node name="MaxJumpLabel" type="Label" parent="JumpRuler" unique_id=881247230]
+offset_left = 8.0
+offset_top = 598.0
+offset_right = 220.0
+offset_bottom = 614.0
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 12
+text = "Bonita's max jump: 64 px"
+
+[node name="ClimbLine" type="ColorRect" parent="JumpRuler" unique_id=1080215282]
+offset_top = 624.0
+offset_right = 1280.0
+offset_bottom = 625.0
+color = Color(0.5, 1, 0.5, 0.6)
+
+[node name="ClimbLabel" type="Label" parent="JumpRuler" unique_id=1581402173]
+offset_left = 8.0
+offset_top = 626.0
+offset_right = 220.0
+offset_bottom = 642.0
+theme_override_colors/font_color = Color(0.5, 1, 0.5, 1)
+theme_override_font_sizes/font_size = 12
+text = "Climbable: up to 56 px"

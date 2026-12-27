@@ -49,6 +49,7 @@ Good build order: movement and jump, pick up seeds, plant, decay number and bar,
 - One small piece at a time: say the plan in a sentence or two, build it, then say how to test it.
 - Keep two files updated as you go, without being asked: DEVLOG.md (a short stand-up log, plus a detailed build log students can learn from) and IDEAS.md (ideas for students' handouts, team repos and boards first, then later game ideas and open questions). Mention each update in one line.
 - Keep parts separate (seed, garden, wind and decay each in their own scene or script), so the game still makes sense if a part never gets built.
+- Folders by thing: each part gets its own lowercase folder holding its scene and script (`bonita/`, then `seeds/`, `garden/`, `wind/`, `decay/`). Test scenes and levels go in `levels/`. `main.tscn` and the `.md` files stay at the top.
 - Put numbers Mr. P will want to tune, like decay speed, wind strength and seed limit, in @export variables.
 - Before editing a scene (.tscn) or project.godot, ask Mr. P to save and close it in Godot, so nobody's changes get overwritten.
 - Keep the project at the top of the repo. Match capital letters exactly in file names.

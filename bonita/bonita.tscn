@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b3uryaoaxu2vl"]
 
-[ext_resource type="Script" uid="uid://b1x6hb77ikoq4" path="res://bonita.gd" id="1_b6idk"]
+[ext_resource type="Script" uid="uid://b1x6hb77ikoq4" path="res://bonita/bonita.gd" id="1_b6idk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0olwb"]
 size = Vector2(24, 16)

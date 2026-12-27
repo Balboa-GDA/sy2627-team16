@@ -56,7 +56,8 @@ Keep the message. Later it can become your game's opening story line.
 2. Add a child `ColorRect`. Set its size and color. To put the player's **origin at their feet**, set its position to (−half the width, −the height). For example, a 24 × 16 player gets position `(-12, -16)`.
 3. Add a child `CollisionShape2D`. In the Inspector set **Shape → New RectangleShape2D**, give it the same size as the ColorRect, and position it at (0, −half the height), for example `(0, -8)`.
 4. Add a child `Label` with your player's **story name**, just above them. (Class rule: every important thing gets a label.)
-5. Save it as `res://your_player.tscn`. Match capital letters exactly.
+5. Make a folder for your player (right-click `res://` in the FileSystem panel → **New → Folder…**, for example `player`) and save the scene inside it: `res://player/player.tscn`. Its script goes in the same folder later. Match capital letters exactly.
+   - **Moving files later?** Always drag them inside Godot's FileSystem panel, never in your computer's file browser. Godot fixes every scene that points to the file; outside Godot, scenes break.
 
 **Tip:** in its own scene, a small player looks huge and so does the label, because Godot zooms in to fit. That's normal. Judge sizes in `main.tscn` or by pressing Play.
 
@@ -90,7 +91,7 @@ When your level gets wider than the screen, slide the walls out to its new ends.
 
 ## Step 4: Put your player in the world
 
-1. Drag `your_player.tscn` from the FileSystem panel into `main.tscn`.
+1. Drag `player.tscn` (from its folder) in the FileSystem panel into `main.tscn`.
 2. Set its Position **above** the floor, for example `(300, 600)`. Remember: smaller y is higher.
 3. **Ctrl+S.**
 
@@ -101,6 +102,7 @@ When your level gets wider than the screen, slide the walls out to its new ends.
 Right-click your player's root node → **Attach Script**.
 
 - **Template:** follow your assignment's directions. Godot offers a "CharacterBody2D: Basic Movement" template that writes gravity, walking and jumping for you. If you use it, you must be able to explain every line, and it gets a row in `CREDITS.md`.
+- Save the script in the player's folder, next to the scene (for example `res://player/player.gd`).
 - Save the scene again after attaching, or the script won't be connected.
 
 ---
