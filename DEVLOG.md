@@ -13,6 +13,11 @@ Claude (an AI assistant) coaches Mr. P and helps write this log. Mr. P builds Bo
 
 Newest first. Each entry: **Did / Next / Stuck on.**
 
+### 2026-12-28
+- **Did:** Wrote detailed sketch directions into SPRINT1.md, part 2, step 3. Changed the grid from 16 px to **64 px a square** (60 × 11 squares on 3 taped sheets), because 64 px is Bonita's jump: half a square is an easy step, 2 squares is a wall, and nothing should be about 1 square tall.
+- **Next:** Do the paper sketch, then the mood board (step 3b).
+- **Stuck on:** Nothing.
+
 ### 2026-12-27
 - **Did:** Decided the level width: three screens (3840 px) with a camera that follows Bonita. The middle screen is the closed store's lot, where most of the game happens. The left and right screens are about a block each way, with open spots for neighbors in Sprint 2. Set up a way to stay on track across the CLI and desktop app: a "where you are" footer, a Parked list, and a rule for where decisions live. Added a mood board to part 2, after the sketch.
 - **Next:** Part 2, step 3: sketch all three screens on paper (240 × 45 squares at 16 px each). Then step 6: camera, wider street, edges and background.
