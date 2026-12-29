@@ -62,9 +62,12 @@ Not for Sprint 1. Review before planning Sprint 2.
 - **2026-12-26 · A reusable Platform scene.** *(from building the movement gym: five duplicates, each needing Make Unique)* One `platform.tscn` with an `@export var size` that sets both the ColorRect and the collision shape (using `@tool` so it updates in the editor). No more shared-shape mistakes, and level building gets faster. More advanced: best when the real block gets built.
 - **2026-12-27 · Neighbors who talk.** *(Mr. P, while deciding the level width)* An unfriendly neighbor says "qué fea" every time Bonita meets them. At the end, Nancy says "qué bonita." The open spots on the left and right screens are where neighbors can stand. Sprint 2 or later.
 - **2026-12-27 · Decay you can see on the buildings.** *(Mr. P)* Sprint 2: mold, cracks and dying plants on the buildings, getting thicker closer to the store's lot. In Sprint 1, darkening is the only sign of decay.
+- **2026-12-28 · The store's sign reads AWAY.** *(Mr. P)* The closed store's big sign has lost letters, the way real dead signs do. The letters still up spell **AWAY**, and the missing ones leave faint traces (sun-faded outlines, bolt holes, cleaner paint) so you can still read the old name. A closed store whose sign now says "away." It shows the problem without naming it, which is exactly the class rule. Sprint 2 art: in the greybox the store is just a labeled gray box.
 
 ---
 
 ## Open questions: Mr. P decides
+
+- **Real store name or a made-up one?** *(from the AWAY sign, 2026-12-28)* The sign idea is built on "SAFEWAY." Using a real brand name in a public game can bring trademark trouble, and it points at one real company. A made-up name keeps the joke if it hides A, W, A, Y in order: **GATEWAY** (G·**A**·T·E·**W**·**A**·**Y**), **BROADWAY MARKET**, **PATHWAY FOODS**, **HALFWAY GROCERY**. Locals may still read it as the real store. Mr. P decides, before the sign art in Sprint 2.
 
 - ~~What happens when decay reaches 100?~~ **Decided 2026-12-26:** Decay at 100 is total decay: the game stops and a simple game-over screen shows a message and a Restart button. The button starts the whole game over from the very beginning: decay back at 0, every saved spawn point (like her last garden) cleared, and Bonita at the start (not back at her last garden, which would lose again right away). What game over really looks like, and what happens next, gets decided in a later sprint.

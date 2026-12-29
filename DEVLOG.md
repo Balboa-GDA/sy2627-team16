@@ -15,7 +15,8 @@ Newest first. Each entry: **Did / Next / Stuck on.**
 
 ### 2026-12-28
 - **Did:** Wrote detailed sketch directions into SPRINT1.md, part 2, step 3. Changed the grid from 16 px to **64 px a square** (60 × 11 squares on 3 taped sheets), because 64 px is Bonita's jump: half a square is an easy step, 2 squares is a wall, and nothing should be about 1 square tall.
-- **Next:** Do the paper sketch, then the mood board (step 3b).
+- **Changed plan:** No graph paper. Mr. P took photos of the real blocks, used AI tools to make idea pictures, and is drawing the three screens freehand: Block 1, the closed store's lot, Block 2. Heights get written on the drawings as numbers (32 = step, 128+ = wall).
+- **Next:** Freehand sketches, then the mood board (step 3b).
 - **Stuck on:** Nothing.
 
 ### 2026-12-27
